@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Jubilant | 3D Mapping Suite</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="preconnect" href="https://tile.openstreetmap.org" />
+  </head>
+  <body>
+    <div class="app">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="brand-mark">J</div>
+          <div>
+            <p class="brand-title">Jubilant</p>
+            <p class="brand-subtitle">3D Mapping Suite</p>
+          </div>
+        </div>
+
+        <nav class="nav">
+          <button class="nav-item active">Explorer</button>
+          <button class="nav-item">Datasets</button>
+          <button class="nav-item">Scenes</button>
+          <button class="nav-item">Live Ops</button>
+          <button class="nav-item">Integrations</button>
+        </nav>
+
+        <section class="panel">
+          <h3>Scene Controls</h3>
+          <label class="control">
+            <span>Terrain Lighting</span>
+            <input type="range" id="light-intensity" min="0" max="2" value="1" step="0.1" />
+          </label>
+          <label class="control">
+            <span>Map Tilt</span>
+            <input type="range" id="map-tilt" min="10" max="70" value="35" step="1" />
+          </label>
+          <label class="control toggle">
+            <input type="checkbox" id="show-grid" checked />
+            <span>Show Grid Overlay</span>
+          </label>
+        </section>
+
+        <section class="panel">
+          <h3>Insight Metrics</h3>
+          <div class="metric">
+            <p>Active Tiles</p>
+            <strong id="tile-count">12</strong>
+          </div>
+          <div class="metric">
+            <p>Render FPS</p>
+            <strong id="fps">60</strong>
+          </div>
+          <div class="metric">
+            <p>Scene Mode</p>
+            <strong>OSM + 3D Mesh</strong>
+          </div>
+        </section>
+      </aside>
+
+      <main class="main">
+        <header class="topbar">
+          <div>
+            <h1>Global Operations Console</h1>
+            <p>Precision 3D mapping for logistics, urban planning, and digital twins.</p>
+          </div>
+          <div class="actions">
+            <button class="secondary">Export View</button>
+            <button class="primary">Launch Mission</button>
+          </div>
+        </header>
+
+        <section class="viewport-card">
+          <div class="viewport-header">
+            <div>
+              <h2>OSM Scene Explorer</h2>
+              <p>Real-time satellite overlays, heightmaps, and live sensor layers.</p>
+            </div>
+            <div class="chip-group">
+              <span class="chip">Live Traffic</span>
+              <span class="chip">Buildings</span>
+              <span class="chip">Elevation</span>
+            </div>
+          </div>
+          <div class="viewport" id="viewport"></div>
+          <div class="viewport-footer">
+            <div>
+              <span class="status-dot"></span>
+              Connected to OpenStreetMap tile service
+            </div>
+            <div class="legend">
+              <span>Drag to orbit · Scroll to zoom</span>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
